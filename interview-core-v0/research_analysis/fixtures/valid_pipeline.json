@@ -1,0 +1,69 @@
+{
+  "study": {
+    "study_id": "fridge_study_01",
+    "goal": "了解家庭用户对冷藏室温度分布的真实体验",
+    "research_questions": ["用户在什么情境下感受到温度不均？"],
+    "participant_total": 3
+  },
+  "transcripts": [
+    {
+      "transcript_id": "TR01",
+      "participant_id": "P01",
+      "turns": [
+        {"turn_id": "P01_T01", "speaker": "participant", "text": "后面的蔬菜经常冻住，后来我只能把它们移到中间层。"}
+      ]
+    },
+    {
+      "transcript_id": "TR02",
+      "participant_id": "P02",
+      "turns": [
+        {"turn_id": "P02_T01", "speaker": "participant", "text": "东西放满以后，靠近后壁的牛奶会结冰，我会把它挪到门边。"}
+      ]
+    },
+    {
+      "transcript_id": "TR03",
+      "participant_id": "P03",
+      "turns": [
+        {"turn_id": "P03_T01", "speaker": "participant", "text": "我倒没有遇到结冰，只是门边的饮料有时不够冷。"}
+      ]
+    }
+  ],
+  "highlights": [
+    {"highlight_id": "H1", "transcript_id": "TR01", "participant_id": "P01", "turn_id": "P01_T01", "start_anchor": "后面的蔬菜经常冻住", "end_anchor": "移到中间层。", "observation": "后部食物冻结后，参与者改变了存放位置。", "labels": ["局部过冷", "移动食物"], "elicitation": "prompted"},
+    {"highlight_id": "H2", "transcript_id": "TR02", "participant_id": "P02", "turn_id": "P02_T01", "start_anchor": "东西放满以后", "end_anchor": "挪到门边。", "observation": "装载较满时后壁附近出现结冰，并触发换位。", "labels": ["装载情境", "局部过冷", "移动食物"], "elicitation": "unprompted"},
+    {"highlight_id": "H3", "transcript_id": "TR03", "participant_id": "P03", "turn_id": "P03_T01", "start_anchor": "我倒没有遇到结冰", "end_anchor": "有时不够冷。", "observation": "该参与者没有遇到结冰，但感到门边冷却不足。", "labels": ["未结冰", "门边不够冷"], "elicitation": "prompted"}
+  ],
+  "themes": [
+    {
+      "theme_id": "T1",
+      "name": "存放位置改变用户感知到的制冷一致性",
+      "pattern_statement": "三位参与者都描述了与存放位置相关的温度差异，但具体表现分为后部过冷和门边不够冷。",
+      "inclusion_criteria": ["明确提到冰箱内位置与温度体验的关系"],
+      "exclusion_criteria": ["仅表达整体不满意但没有位置或温度信息"],
+      "supporting_highlight_ids": ["H1", "H2", "H3"],
+      "negative_case_highlight_ids": [],
+      "status": "approved",
+      "overlap_note": null
+    }
+  ],
+  "insights": [
+    {
+      "insight_id": "I1",
+      "theme_id": "T1",
+      "statement": "3 位参与者都通过不同位置的食物温度判断冷藏室是否稳定，其中 2 位因后部结冰改变了存放位置。",
+      "observation": "P01 和 P02 描述后部结冰及换位，P03 描述门边不够冷且未遇到结冰。",
+      "interpretation": "用户对制冷稳定性的判断具有明显的位置依赖性，但本样本不能证明具体机械原因。",
+      "implication": "团队需要验证不同装载和位置条件下的温度反馈是否足够可理解。",
+      "opportunity": "帮助用户理解不同存放位置和装载状态下的温度差异。",
+      "supporting_highlight_ids": ["H1", "H2", "H3"],
+      "contradicting_highlight_ids": [],
+      "participant_count": 3,
+      "candidate_status": "ready_for_judge",
+      "open_questions": ["这种差异是否集中在特定装载状态或设置？"]
+    }
+  ],
+  "judgements": [
+    {"insight_id": "I1", "verdict": "pass", "dimensions": {"research_question_relevance": "pass", "claim_evidence_alignment": "pass", "population_scope": "pass", "observation_interpretation_separation": "pass", "contradiction_handling": "pass", "specificity": "pass", "decision_utility": "pass"}, "failure_codes": [], "failed_claims": [], "revision_instruction": null}
+  ],
+  "report": {"insight_ids": ["I1"]}
+}

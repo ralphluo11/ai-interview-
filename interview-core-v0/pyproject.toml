@@ -1,0 +1,9 @@
+[project]
+name = "ai-ux-interview-core"
+version = "0.2.1"
+description = "Dependency-free interview core with a minimal API and participant web flow."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+line-length = 100

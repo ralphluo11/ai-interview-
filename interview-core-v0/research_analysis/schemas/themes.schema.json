@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ThemeClustering",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "prompt_version", "themes"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "prompt_version": {"type": "string"},
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["theme_id", "name", "pattern_statement", "inclusion_criteria", "exclusion_criteria", "supporting_highlight_ids", "negative_case_highlight_ids", "status", "overlap_note"],
+        "properties": {
+          "theme_id": {"type": "string", "pattern": "^T[0-9]+$"},
+          "name": {"type": "string"},
+          "pattern_statement": {"type": "string"},
+          "inclusion_criteria": {"type": "array", "items": {"type": "string"}},
+          "exclusion_criteria": {"type": "array", "items": {"type": "string"}},
+          "supporting_highlight_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "negative_case_highlight_ids": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["candidate", "approved", "frozen"]},
+          "overlap_note": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

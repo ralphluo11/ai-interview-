@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HighlightExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "prompt_version", "highlights"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "prompt_version": {"type": "string"},
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["highlight_id", "transcript_id", "participant_id", "turn_id", "start_anchor", "end_anchor", "observation", "labels", "elicitation"],
+        "properties": {
+          "highlight_id": {"type": "string", "pattern": "^H[0-9]+$"},
+          "transcript_id": {"type": "string"},
+          "participant_id": {"type": "string"},
+          "turn_id": {"type": "string"},
+          "start_anchor": {"type": "string", "minLength": 1},
+          "end_anchor": {"type": "string", "minLength": 1},
+          "observation": {"type": "string", "minLength": 1},
+          "labels": {"type": "array", "items": {"type": "string"}},
+          "elicitation": {"enum": ["prompted", "unprompted", "unclear"]}
+        }
+      }
+    }
+  }
+}

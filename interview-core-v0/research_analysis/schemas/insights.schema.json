@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InsightGeneration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["insights"],
+  "properties": {
+    "insights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["insight_id", "theme_id", "statement", "observation", "interpretation", "implication", "opportunity", "supporting_highlight_ids", "contradicting_highlight_ids", "participant_count", "candidate_status", "open_questions"],
+        "properties": {
+          "insight_id": {"type": "string", "pattern": "^I[0-9]+$"},
+          "theme_id": {"type": "string"},
+          "statement": {"type": "string"},
+          "observation": {"type": "string"},
+          "interpretation": {"type": "string"},
+          "implication": {"type": "string"},
+          "opportunity": {"type": "string"},
+          "supporting_highlight_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "contradicting_highlight_ids": {"type": "array", "items": {"type": "string"}},
+          "participant_count": {"type": "integer", "minimum": 1},
+          "candidate_status": {"enum": ["ready_for_judge", "insufficient_evidence"]},
+          "open_questions": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

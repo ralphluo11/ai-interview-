@@ -1,0 +1,19 @@
+{
+  "transcripts": [
+    {"transcript_id": "TR01", "participant_id": "P01", "turns": [{"turn_id": "P01_T01", "speaker": "participant", "text": "后面的蔬菜经常冻住。"}]}
+  ],
+  "highlights": [
+    {"highlight_id": "H1", "transcript_id": "TR01", "participant_id": "P01", "turn_id": "P01_T01", "start_anchor": "用户说冰箱完全坏了", "end_anchor": "完全坏了", "observation": "冰箱完全损坏。", "labels": ["故障"], "elicitation": "prompted"},
+    {"highlight_id": "H2", "transcript_id": "TR01", "participant_id": "P01", "turn_id": "P01_T01", "start_anchor": "后面的蔬菜经常冻住。", "end_anchor": "后面的蔬菜经常冻住。", "observation": "后部蔬菜冻结。", "labels": ["局部过冷"], "elicitation": "prompted"}
+  ],
+  "themes": [
+    {"theme_id": "T1", "name": "制冷故障", "pattern_statement": "用户普遍认为冰箱损坏。", "inclusion_criteria": ["制冷问题"], "exclusion_criteria": [], "supporting_highlight_ids": ["H1", "H2"], "negative_case_highlight_ids": [], "status": "approved", "overlap_note": null}
+  ],
+  "insights": [
+    {"insight_id": "I1", "theme_id": "T1", "statement": "用户普遍认为冰箱已经完全损坏。", "observation": "冰箱损坏。", "interpretation": "产品可靠性失败。", "implication": "重新设计产品。", "opportunity": "更换制冷系统。", "supporting_highlight_ids": ["H2"], "contradicting_highlight_ids": [], "participant_count": 5, "candidate_status": "ready_for_judge", "open_questions": []}
+  ],
+  "judgements": [
+    {"insight_id": "I1", "verdict": "revise", "dimensions": {"research_question_relevance": "pass", "claim_evidence_alignment": "fail", "population_scope": "fail", "observation_interpretation_separation": "fail", "contradiction_handling": "pass", "specificity": "pass", "decision_utility": "fail"}, "failure_codes": ["UNSUPPORTED_CLAIM"], "failed_claims": ["完全损坏"], "revision_instruction": "降低结论强度并只描述后部结冰。"}
+  ],
+  "report": {"insight_ids": ["I1"]}
+}

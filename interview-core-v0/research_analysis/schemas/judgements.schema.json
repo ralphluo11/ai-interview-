@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InsightJudgement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["insight_id", "verdict", "dimensions", "failure_codes", "failed_claims", "revision_instruction"],
+  "properties": {
+    "insight_id": {"type": "string"},
+    "verdict": {"enum": ["pass", "revise", "reject", "human_review"]},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research_question_relevance", "claim_evidence_alignment", "population_scope", "observation_interpretation_separation", "contradiction_handling", "specificity", "decision_utility"],
+      "properties": {
+        "research_question_relevance": {"enum": ["pass", "fail", "uncertain"]},
+        "claim_evidence_alignment": {"enum": ["pass", "fail", "uncertain"]},
+        "population_scope": {"enum": ["pass", "fail", "uncertain"]},
+        "observation_interpretation_separation": {"enum": ["pass", "fail", "uncertain"]},
+        "contradiction_handling": {"enum": ["pass", "fail", "uncertain"]},
+        "specificity": {"enum": ["pass", "fail", "uncertain"]},
+        "decision_utility": {"enum": ["pass", "fail", "uncertain"]}
+      }
+    },
+    "failure_codes": {"type": "array", "items": {"type": "string"}},
+    "failed_claims": {"type": "array", "items": {"type": "string"}},
+    "revision_instruction": {"type": ["string", "null"]}
+  }
+}

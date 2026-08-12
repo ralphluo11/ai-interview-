@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI UX Research Interview</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">AI UX RESEARCH</p>
+          <p class="brand-title">产品体验访谈</p>
+        </div>
+        <div class="status-pill" id="connection-status">
+          <span class="status-dot"></span>
+          Prototype
+        </div>
+      </header>
+
+      <section class="interview-layout">
+        <article class="interview-card" aria-live="polite">
+          <div id="welcome-view">
+            <p class="step-label">访谈说明</p>
+            <h1>聊一聊你的冰箱使用体验</h1>
+            <p class="intro">
+              这是一段约 3 分钟的产品访谈。请根据真实经历回答，没有标准答案。
+              系统会根据你的回答选择性追问。
+            </p>
+            <div class="privacy-note">
+              <span aria-hidden="true">✓</span>
+              当前版本仅保存本次原型会话中的逐轮回答。
+            </div>
+            <button class="primary-button" id="start-button">开始访谈</button>
+          </div>
+
+          <div id="question-view" hidden>
+            <div class="question-meta">
+              <p class="step-label" id="progress-label">问题 1 / 2</p>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+            <h1 id="question-text"></h1>
+            <label class="answer-label" for="answer-input">你的回答</label>
+            <textarea
+              id="answer-input"
+              rows="6"
+              placeholder="请描述一次真实发生的情况……"
+            ></textarea>
+            <div class="answer-footer">
+              <p class="helper-text">语音输入将在下一步接入同一个回答接口。</p>
+              <button class="primary-button" id="submit-button">提交回答</button>
+            </div>
+            <p class="error-message" id="error-message" hidden></p>
+          </div>
+
+          <div id="complete-view" hidden>
+            <div class="complete-icon" aria-hidden="true">✓</div>
+            <p class="step-label">访谈完成</p>
+            <h1>谢谢你的分享</h1>
+            <p class="intro">
+              本次回答已经按访谈轮次保存，研究员可以继续查看问题来源和决策记录。
+            </p>
+            <button class="secondary-button" id="restart-button">重新体验</button>
+          </div>
+        </article>
+
+        <aside class="trace-panel" id="trace-panel" hidden>
+          <p class="eyebrow">RESEARCHER DEBUG VIEW</p>
+          <h2>Decision Trace</h2>
+          <dl>
+            <div>
+              <dt>Question source</dt>
+              <dd id="trace-source">—</dd>
+            </div>
+            <div>
+              <dt>Detected signal</dt>
+              <dd id="trace-signal">—</dd>
+            </div>
+            <div>
+              <dt>Information gap</dt>
+              <dd id="trace-gap">—</dd>
+            </div>
+            <div>
+              <dt>Knowledge cards</dt>
+              <dd id="trace-cards">—</dd>
+            </div>
+            <div>
+              <dt>Fallback</dt>
+              <dd id="trace-fallback">—</dd>
+            </div>
+          </dl>
+          <p class="trace-note">
+            此面板仅在 URL 加入 <code>?debug=1</code> 时显示，受访者默认不可见。
+          </p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
